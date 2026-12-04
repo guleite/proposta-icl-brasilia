@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICL Brasília | Instituto de Cirurgia do Lago</title>
+  <meta name="description" content="Centro cirúrgico no Lago Sul, Brasília: 6 salas cirúrgicas, 16 apartamentos e 13 especialidades. Cuidado do pré ao pós-operatório.">
+  <meta name="theme-color" content="#0E3B43">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230E3B43'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23E3B448' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%237FA9A4' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ HEADER ============ -->
+<header class="top" id="top">
+  <a href="#inicio" class="brand" aria-label="ICL, Instituto de Cirurgia do Lago, início">
+    <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="20" cy="20" r="11.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+      <circle cx="20" cy="20" r="4.5" fill="var(--ipe)"/>
+    </svg>
+    <span class="brand__txt"><strong>ICL</strong><span>Instituto de Cirurgia do Lago</span></span>
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#instituto">O Instituto</a>
+    <a href="#jornada">Jornada</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#estrutura">Estrutura</a>
+    <a href="#convenios">Convênios</a>
+    <a href="#visita">Contato</a>
+  </nav>
+  <button class="btn btn--ipe btn--sm js-open-form" type="button">Agendar atendimento</button>
+  <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
+</header>
+<div class="mobile-nav" id="mobileNav" hidden>
+  <a href="#instituto">O Instituto</a>
+  <a href="#jornada">Jornada do paciente</a>
+  <a href="#especialidades">Especialidades</a>
+  <a href="#estrutura">Estrutura</a>
+  <a href="#preparo">Preparo para a cirurgia</a>
+  <a href="#convenios">Convênios</a>
+  <a href="#visita">Contato</a>
+  <button class="btn btn--ipe js-open-form" type="button">Agendar atendimento</button>
+</div>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio" aria-label="Apresentação">
+  <canvas class="hero__water" aria-hidden="true"></canvas>
+  <div class="hero__inner wrap">
+    <div class="hero__copy">
+      <p class="hero__place">Lago Sul, Brasília</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Cirurgia com a calma</span></span>
+        <span class="line"><span>de quem conhece</span></span>
+        <span class="line"><span>cada etapa.</span></span>
+      </h1>
+      <p class="hero__lead">Um instituto inteiro dedicado ao procedimento cirúrgico. Do primeiro contato à alta, você é acompanhado por equipes especializadas, em um ambiente pensado para segurança e acolhimento.</p>
+      <div class="hero__ctas">
+        <button class="btn btn--ipe js-open-form" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" fill="currentColor"/></svg>
+          Agendar pelo WhatsApp
+        </button>
+        <a class="btn btn--ghost" href="#convenios">Consultar meu convênio</a>
+      </div>
+    </div>
+
+    <figure class="hero__lens">
+      <div class="lens">
+        <img src="assets/img/equipe-olhar.jpg" alt="Equipe cirúrgica vista de baixo, olhando para o paciente sob a luz do centro cirúrgico" fetchpriority="high">
+      </div>
+      <figcaption>A vista de quem está na mesa: uma equipe inteira olhando por você.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="hero__facts wrap" aria-label="O ICL em números">
+    <li><b data-count="6">6</b><span>salas cirúrgicas</span></li>
+    <li><b data-count="16">16</b><span>apartamentos</span></li>
+    <li><b data-count="13">13</b><span>especialidades</span></li>
+    <li><b data-count="1870" data-suffix=" m²">1.870 m²</b><span>de área construída</span></li>
+  </ul>
+</section>
+
+<!-- ============ O INSTITUTO ============ -->
+<section class="about wrap" id="instituto">
+  <div class="about__head">
+    <h2 class="h2">Um instituto pensado do corredor à sala de recuperação para quem vai operar.</h2>
+    <p class="muted">O ICL reúne em um só endereço centro cirúrgico, apartamentos de internação e consultórios de especialidades. Assim, as etapas da sua cirurgia acontecem perto umas das outras, com a mesma equipe por perto.</p>
+  </div>
+
+  <div class="pillars">
+    <article class="pillar">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 11v11c0 10 7 18 16 21 9-3 16-11 16-21V11L24 5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m17 24 5 5 9-10" fill="none" stroke="var(--ipe-d)" stroke-width="1.6"/></svg>
+      <h3>Segurança</h3>
+      <p>Médicos com título nas suas especialidades e protocolos seguidos em cada etapa, do pré ao pós-operatório.</p>
+    </article>
+    <article class="pillar">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M24 26V16M20 6h8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m24 26 7 5" fill="none" stroke="var(--ipe-d)" stroke-width="1.6"/></svg>
+      <h3>Eficiência</h3>
+      <p>Equipamentos modernos e um atendimento ágil, para que você passe menos tempo esperando e mais tempo se recuperando.</p>
+    </article>
+    <article class="pillar">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S8 31 8 19a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 12-16 21-16 21Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 22h6l2-4 4 8 2-4h6" fill="none" stroke="var(--ipe-d)" stroke-width="1.6"/></svg>
+      <h3>Humanização</h3>
+      <p>Atendimento personalizado: alguém para explicar, ouvir e acompanhar você e sua família durante todo o processo.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ JORNADA (pinned horizontal) ============ -->
+<section class="journey" id="jornada" aria-label="Jornada do paciente">
+  <div class="journey__sticky">
+    <div class="journey__intro wrap">
+      <h2 class="h2">Sua cirurgia, etapa por etapa.</h2>
+      <p class="muted">Role para acompanhar o caminho que você percorre no ICL.</p>
+    </div>
+    <div class="journey__track">
+      <svg class="suture" viewBox="0 0 3200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="suture__base" d="M0 60 C 200 10, 400 110, 600 60 S 1000 10, 1200 60 S 1600 110, 1800 60 S 2200 10, 2400 60 S 2800 110, 3200 60"/>
+        <path class="suture__draw" d="M0 60 C 200 10, 400 110, 600 60 S 1000 10, 1200 60 S 1600 110, 1800 60 S 2200 10, 2400 60 S 2800 110, 3200 60"/>
+      </svg>
+
+      <article class="stage">
+        <div class="stage__img"><img src="assets/img/consulta.jpg" alt="Médico conversando com paciente sentada em um leito" loading="lazy"></div>
+        <div class="stage__txt">
+          <span class="stage__n">01</span>
+          <h3>Consulta e indicação</h3>
+          <p>Você conversa com o especialista, tira dúvidas e entende se a cirurgia é o melhor caminho. Tudo explicado em linguagem clara.</p>
+        </div>
+      </article>
+      <article class="stage">
+        <div class="stage__img"><img src="assets/img/exames.jpg" alt="Médico analisando radiografias em um painel iluminado" loading="lazy"></div>
+        <div class="stage__txt">
+          <span class="stage__n">02</span>
+          <h3>Pré-operatório</h3>
+          <p>Exames, avaliação pré-anestésica e autorização do convênio. A Central de Autorizações orienta cada documento necessário.</p>
+        </div>
+      </article>
+      <article class="stage">
+        <div class="stage__img"><img src="assets/img/cirurgia.jpg" alt="Equipe cirúrgica trabalhando em uma sala de cirurgia equipada" loading="lazy"></div>
+        <div class="stage__txt">
+          <span class="stage__n">03</span>
+          <h3>O dia da cirurgia</h3>
+          <p>Seis salas cirúrgicas equipadas e uma equipe de enfermagem especializada, preparadas para o seu procedimento.</p>
+        </div>
+      </article>
+      <article class="stage">
+        <div class="stage__img"><img src="assets/img/alta.jpg" alt="Médica sorrindo enquanto orienta uma paciente" loading="lazy"></div>
+        <div class="stage__txt">
+          <span class="stage__n">04</span>
+          <h3>Recuperação e alta</h3>
+          <p>Um dos 16 apartamentos recebe você no pós-operatório. Na alta, você sai com orientações claras para continuar a recuperação em casa.</p>
+        </div>
+      </article>
+    </div>
+    <div class="journey__progress wrap" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- ============ ESPECIALIDADES ============ -->
+<section class="specs wrap" id="especialidades">
+  <div class="specs__side">
+    <h2 class="h2">13 especialidades, um mesmo cuidado.</h2>
+    <p class="muted">Escolha uma especialidade para saber o que ela trata e conversar com a nossa recepção.</p>
+    <div class="filters" role="tablist" aria-label="Filtrar especialidades">
+      <button role="tab" aria-selected="true" data-filter="all">Todas</button>
+      <button role="tab" aria-selected="false" data-filter="cir">Cirúrgicas</button>
+      <button role="tab" aria-selected="false" data-filter="mulher">Saúde da mulher</button>
+      <button role="tab" aria-selected="false" data-filter="clin">Clínicas e suporte</button>
+    </div>
+    <p class="specs__hint">Não sabe por onde começar? <button type="button" class="link js-open-form">Conte para a recepção</button> e indicamos o especialista.</p>
+  </div>
+  <ol class="specs__list" id="specList"></ol>
+</section>
+<div class="cursor-img" aria-hidden="true"><img alt=""></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
+  <div class="drawer__veil" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <button class="drawer__x" type="button" data-close aria-label="Fechar">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <div class="drawer__img"><img alt=""></div>
+    <div class="drawer__body">
+      <p class="drawer__group"></p>
+      <h3 id="drawerTitle"></h3>
+      <p class="drawer__desc"></p>
+      <h4>Quando procurar</h4>
+      <ul class="drawer__list"></ul>
+      <button class="btn btn--deep drawer__cta" type="button">Conversar sobre esta especialidade</button>
+      <p class="tiny">A disponibilidade de procedimentos é confirmada pela recepção no momento do agendamento.</p>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ ESTRUTURA (scroll-expand) ============ -->
+<section class="structure" id="estrutura">
+  <div class="structure__pin">
+    <div class="structure__frame">
+      <img src="assets/img/sala-cirurgica.jpg" alt="Sala cirúrgica com mesa, focos de luz e equipamentos" loading="lazy">
+      <div class="structure__shade"></div>
+      <div class="structure__copy wrap">
+        <h2 class="h2">Mais de 1.800 m² construídos para a cirurgia.</h2>
+        <p>Centro cirúrgico, apartamentos de internação e consultórios em um só lugar, no Lago Sul.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rooms wrap">
+    <figure class="room room--a">
+      <img src="assets/img/sala-branca.jpg" alt="Sala cirúrgica clara e organizada" loading="lazy">
+      <figcaption><b>6</b> salas cirúrgicas equipadas para procedimentos de diferentes especialidades.</figcaption>
+    </figure>
+    <figure class="room room--b">
+      <img src="assets/img/apartamento.jpg" alt="Apartamento de internação com leitos" loading="lazy">
+      <figcaption><b>16</b> apartamentos para uma recuperação tranquila, com espaço para o acompanhante.</figcaption>
+    </figure>
+    <figure class="room room--c">
+      <img src="assets/img/recepcao.jpg" alt="Recepção ampla e iluminada" loading="lazy">
+      <figcaption>Recepção e Central de Atendimento abertas de segunda a sábado.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CHECKLIST PRÉ-OPERATÓRIO ============ -->
+<section class="prep" id="preparo">
+  <div class="wrap prep__grid">
+    <div class="prep__intro">
+      <h2 class="h2">Vai operar em breve? Organize o seu preparo.</h2>
+      <p class="muted">Marque o que você já tem em mãos. A lista fica salva neste navegador, para você voltar quando quiser.</p>
+      <div class="ring" aria-live="polite">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" class="ring__bg"/>
+          <circle cx="60" cy="60" r="52" class="ring__fg"/>
+        </svg>
+        <div class="ring__txt"><b id="ringNum">0</b><span>de 8 itens</span></div>
+      </div>
+      <p class="prep__status" id="prepStatus">Comece pelo pedido médico: ele orienta todo o resto.</p>
+      <p class="tiny">Esta lista é um guia geral. Siga sempre as orientações do seu médico e da equipe do ICL.</p>
+    </div>
+    <ul class="checklist" id="checklist">
+      <li><label><input type="checkbox" data-k="pedido"><span class="box"></span><span><b>Pedido médico</b> com o procedimento descrito</span></label></li>
+      <li><label><input type="checkbox" data-k="aut"><span class="box"></span><span><b>Autorização do convênio</b> ou orçamento particular aprovado</span></label></li>
+      <li><label><input type="checkbox" data-k="exames"><span class="box"></span><span><b>Exames pré-operatórios</b> solicitados pelo seu médico</span></label></li>
+      <li><label><input type="checkbox" data-k="anest"><span class="box"></span><span><b>Avaliação pré-anestésica</b> realizada</span></label></li>
+      <li><label><input type="checkbox" data-k="jejum"><span class="box"></span><span><b>Orientação de jejum</b> confirmada com a equipe</span></label></li>
+      <li><label><input type="checkbox" data-k="docs"><span class="box"></span><span><b>Documento com foto</b> e carteirinha do convênio</span></label></li>
+      <li><label><input type="checkbox" data-k="acomp"><span class="box"></span><span><b>Acompanhante</b> maior de idade para o dia</span></label></li>
+      <li><label><input type="checkbox" data-k="mala"><span class="box"></span><span><b>Roupas confortáveis</b> e itens de higiene pessoal</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONVÊNIOS ============ -->
+<section class="plans wrap" id="convenios">
+  <div class="plans__head">
+    <h2 class="h2">Seu convênio é aceito no ICL?</h2>
+    <p class="muted">Digite o nome do seu plano. Mostramos se ele cobre consulta e cirurgia no instituto.</p>
+  </div>
+  <div class="plans__box">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+      <label class="sr" for="planInput">Nome do convênio</label>
+      <input id="planInput" type="text" placeholder="Ex.: Cassi, Bradesco, GDF Saúde" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="planSug" aria-autocomplete="list">
+      <ul class="search__sug" id="planSug" role="listbox"></ul>
+    </div>
+    <div class="plan-result" id="planResult" aria-live="polite">
+      <p class="plan-result__empty">Comece a digitar para ver a cobertura.</p>
+    </div>
+    <details class="plans__all">
+      <summary>Ver todos os 53 convênios</summary>
+      <div class="plans__cloud" id="planCloud"></div>
+    </details>
+    <p class="tiny">Lista de referência. Confirme a cobertura do seu plano com a Central de Autorizações antes do procedimento.</p>
+  </div>
+</section>
+
+<!-- ============ VALORES (scroll-lit words) ============ -->
+<section class="values">
+  <div class="values__img"><img src="assets/img/maos.jpg" alt="Mãos entrelaçadas em um gesto de apoio" loading="lazy"></div>
+  <div class="values__txt">
+    <p class="lit" id="litText">Humanização, integridade, credibilidade, competência e respeito. São essas cinco palavras que orientam cada etapa no ICL, da primeira ligação ao dia em que você volta para casa.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq wrap" id="duvidas">
+  <h2 class="h2">Dúvidas frequentes</h2>
+  <div class="faq__list">
+    <details>
+      <summary>Como faço para agendar uma consulta?</summary>
+      <p>Pelo WhatsApp, usando o botão de agendamento deste site, pelo telefone (61) 3364-3300 ou diretamente na recepção do instituto.</p>
+    </details>
+    <details>
+      <summary>Qual é o horário de funcionamento?</summary>
+      <p>De segunda a sexta, das 7h às 20h. Aos sábados, das 7h às 12h.</p>
+    </details>
+    <details>
+      <summary>O ICL aceita convênios?</summary>
+      <p>Sim. Trabalhamos com mais de 50 convênios para consultas, e boa parte deles também cobre cirurgias. Use a busca de convênios acima para conferir o seu.</p>
+    </details>
+    <details>
+      <summary>Como peço um orçamento de cirurgia?</summary>
+      <p>O orçamento é feito pela Central de Autorizações, presencialmente ou por e-mail. Tenha em mãos o pedido médico e os documentos do procedimento.</p>
+    </details>
+    <details>
+      <summary>Quais especialidades são atendidas?</summary>
+      <p>Cirurgia Plástica, Angiologia e Vascular, Ginecologia, Otorrinolaringologia, Mastologia, Anestesiologia, Ortopedia, Cirurgia Geral, Cirurgia do Aparelho Digestivo, Buco Maxilo Facial, Dermatologia, Nefrologia e Proctologia.</p>
+    </details>
+    <details>
+      <summary>Quero trabalhar no ICL. Como envio meu currículo?</summary>
+      <p>Envie seu currículo para rh@icl.com.br.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ VISITA ============ -->
+<section class="visit" id="visita">
+  <div class="visit__bg"><img src="assets/img/lago.jpg" alt="" loading="lazy"></div>
+  <div class="wrap visit__grid">
+    <div class="visit__card">
+      <h2 class="h2">Venha nos conhecer.</h2>
+      <dl>
+        <div><dt>Endereço</dt><dd>SHIS QI 9, Conjunto E, Bloco E<br>Lago Sul, Brasília, DF</dd></div>
+        <div><dt>Horário</dt><dd>Segunda a sexta, 7h às 20h<br>Sábado, 7h às 12h</dd></div>
+        <div><dt>Central de Atendimento</dt><dd><a href="tel:+556133643300">(61) 3364-3300</a></dd></div>
+      </dl>
+      <div class="visit__ctas">
+        <button class="btn btn--ipe js-open-form" type="button">Agendar pelo WhatsApp</button>
+        <a class="btn btn--line" href="https://goo.gl/maps/XkmggWkHrPBVo6Ap6" target="_blank" rel="noopener">Ver rota no mapa</a>
+      </div>
+    </div>
+    <div class="visit__map">
+      <iframe title="Mapa do Instituto de Cirurgia do Lago" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=SHIS%20QI%209%20Conjunto%20E%20Bloco%20E%20Lago%20Sul%20Bras%C3%ADlia&z=15&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__big">A melhor transformação da sua vida acontece aqui.</p>
+    <div class="foot__row">
+      <div class="brand brand--foot">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="20" cy="20" r="4.5" fill="var(--ipe)"/></svg>
+        <span class="brand__txt"><strong>ICL</strong><span>Instituto de Cirurgia do Lago</span></span>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#instituto">O Instituto</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#convenios">Convênios</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="mailto:rh@icl.com.br">Trabalhe no ICL</a>
+      </nav>
+      <p class="foot__addr">SHIS QI 9, Conj. E, Bloco E, Lago Sul, Brasília<br><a href="tel:+556133643300">(61) 3364-3300</a></p>
+    </div>
+    <p class="foot__legal">© 2026 Instituto de Cirurgia do Lago. Proposta de site desenvolvida pela Concept Agência.</p>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FAB ============ -->
+<button class="fab js-open-form" type="button" aria-label="Agendar pelo WhatsApp">
+  <span class="fab__ring"></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" fill="currentColor"/></svg>
+  <span class="fab__label">Fale com a recepção</span>
+</button>
+
+<!-- ============ FORM MODAL: FICHA DE ATENDIMENTO ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__veil" data-mclose></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <!-- Ficha ao vivo -->
+    <aside class="ficha" aria-label="Resumo da sua ficha">
+      <div class="ficha__top">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/><circle cx="20" cy="20" r="4.5" fill="var(--ipe)"/></svg>
+        <div><b>Ficha de atendimento</b><span id="fichaNo">Nº 0000</span></div>
+      </div>
+      <div class="ficha__paper">
+        <dl>
+          <div data-f="quem"><dt>Atendimento para</dt><dd>—</dd></div>
+          <div data-f="esp"><dt>Especialidade</dt><dd>—</dd></div>
+          <div data-f="momento"><dt>Momento</dt><dd>—</dd></div>
+          <div data-f="cob"><dt>Cobertura</dt><dd>—</dd></div>
+          <div data-f="nome"><dt>Paciente</dt><dd>—</dd></div>
+          <div data-f="periodo"><dt>Melhor período</dt><dd>—</dd></div>
+        </dl>
+        <div class="stamp" aria-hidden="true">Enviada</div>
+      </div>
+      <p class="ficha__foot">Suas respostas chegam prontas ao WhatsApp da recepção. Ninguém precisa repetir perguntas.</p>
+    </aside>
+
+    <!-- Etapas -->
+    <div class="flow">
+      <button class="modal__x" type="button" data-mclose aria-label="Fechar formulário">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+
+      <div class="stitch" aria-hidden="true">
+        <span class="stitch__fill"></span>
+        <div class="stitch__dots"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="flow__count" id="flowCount">Etapa 1 de 5</p>
+      <h2 class="sr" id="mTitle">Agendar atendimento no ICL</h2>
+
+      <form id="leadForm" novalidate>
+        <!-- 1 -->
+        <fieldset class="step is-on" data-step="1">
+          <legend>Para quem é o atendimento?</legend>
+          <div class="opts" data-name="quem">
+            <button type="button" class="opt" data-v="Para mim"><kbd>A</kbd><span>Para mim</span></button>
+            <button type="button" class="opt" data-v="Para um familiar"><kbd>B</kbd><span>Para um familiar</span></button>
+            <button type="button" class="opt" data-v="Para outra pessoa"><kbd>C</kbd><span>Para outra pessoa</span></button>
+          </div>
+        </fieldset>
+
+        <!-- 2 -->
+        <fieldset class="step" data-step="2">
+          <legend>Qual especialidade você procura?</legend>
+          <div class="chips" data-name="esp" id="espChips"></div>
+        </fieldset>
+
+        <!-- 3 -->
+        <fieldset class="step" data-step="3">
+          <legend>Em que momento você está?</legend>
+          <div class="opts" data-name="momento">
+            <button type="button" class="opt" data-v="Quero uma primeira consulta"><kbd>A</kbd><span>Quero uma primeira consulta<small>Ainda vou conversar com o especialista</small></span></button>
+            <button type="button" class="opt" data-v="Já tenho indicação de cirurgia"><kbd>B</kbd><span>Já tenho indicação de cirurgia<small>Preciso agendar o procedimento</small></span></button>
+            <button type="button" class="opt" data-v="Preciso de um orçamento"><kbd>C</kbd><span>Preciso de um orçamento<small>Tenho o pedido médico em mãos</small></span></button>
+            <button type="button" class="opt" data-v="Estou no pós-operatório"><kbd>D</kbd><span>Estou no pós-operatório<small>Retorno ou dúvida sobre recuperação</small></span></button>
+          </div>
+        </fieldset>
+
+        <!-- 4 -->
+        <fieldset class="step" data-step="4">
+          <legend>Como pretende realizar o atendimento?</legend>
+          <div class="opts opts--row" data-name="tipo">
+            <button type="button" class="opt" data-v="Convênio"><kbd>A</kbd><span>Pelo convênio</span></button>
+            <button type="button" class="opt" data-v="Particular"><kbd>B</kbd><span>Particular</span></button>
+          </div>
+          <div class="plan-pick" id="planPick" hidden>
+            <label for="fPlan">Qual é o seu convênio?</label>
+            <div class="search search--form">
+              <input id="fPlan" type="text" placeholder="Digite o nome do plano" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fPlanSug" aria-autocomplete="list">
+              <ul class="search__sug" id="fPlanSug" role="listbox"></ul>
+            </div>
+            <p class="plan-pick__info" id="fPlanInfo" aria-live="polite"></p>
+          </div>
+          <p class="err" id="err4" role="alert"></p>
+        </fieldset>
+
+        <!-- 5 -->
+        <fieldset class="step" data-step="5">
+          <legend>Para finalizar, como falamos com você?</legend>
+          <div class="field">
+            <input id="fNome" name="nome" type="text" placeholder=" " autocomplete="name" required>
+            <label for="fNome">Nome completo</label>
+          </div>
+          <div class="field">
+            <input id="fFone" name="fone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required>
+            <label for="fFone">WhatsApp com DDD</label>
+          </div>
+          <p class="field__lbl">Melhor período para contato</p>
+          <div class="seg" data-name="periodo">
+            <button type="button" class="opt opt--mini" data-v="Manhã">Manhã</button>
+            <button type="button" class="opt opt--mini" data-v="Tarde">Tarde</button>
+            <button type="button" class="opt opt--mini" data-v="Noite">Noite</button>
+          </div>
+          <label class="consent"><input type="checkbox" id="fOk"><span class="box"></span><span>Autorizo o ICL a entrar em contato comigo pelo WhatsApp sobre este atendimento.</span></label>
+          <p class="err" id="err5" role="alert"></p>
+        </fieldset>
+
+        <!-- Sucesso -->
+        <div class="done" id="done" tabindex="-1">
+          <svg class="done__check" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="done__ripple" cx="60" cy="60" r="40"/>
+            <circle class="done__ripple done__ripple--2" cx="60" cy="60" r="40"/>
+            <circle class="done__circle" cx="60" cy="60" r="40"/>
+            <path class="done__tick" d="M42 61 l12 12 l24 -26"/>
+          </svg>
+          <h3 id="doneTitle">Ficha enviada.</h3>
+          <p>Abrimos o WhatsApp do ICL com as suas respostas. É só tocar em enviar na conversa. Se a janela não abriu, use o botão abaixo.</p>
+          <div class="done__ctas">
+            <a class="btn btn--wa" id="waAgain" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" fill="currentColor"/></svg>
+              Abrir WhatsApp novamente
+            </a>
+            <button class="btn btn--line-dark" type="button" id="redo">Refazer formulário</button>
+          </div>
+        </div>
+
+        <div class="flow__nav" id="flowNav">
+          <button type="button" class="btn btn--text" id="prevBtn">Voltar</button>
+          <button type="button" class="btn btn--deep" id="nextBtn">Continuar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
