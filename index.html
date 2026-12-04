@@ -163,42 +163,44 @@
   </div>
 </section>
 
-<!-- ============ ESPECIALIDADES ============ -->
-<section class="specs wrap" id="especialidades">
-  <div class="specs__side">
-    <h2 class="h2">13 especialidades, um mesmo cuidado.</h2>
-    <p class="muted">Escolha uma especialidade para saber o que ela trata e conversar com a nossa recepção.</p>
-    <div class="filters" role="tablist" aria-label="Filtrar especialidades">
-      <button role="tab" aria-selected="true" data-filter="all">Todas</button>
-      <button role="tab" aria-selected="false" data-filter="cir">Cirúrgicas</button>
-      <button role="tab" aria-selected="false" data-filter="mulher">Saúde da mulher</button>
-      <button role="tab" aria-selected="false" data-filter="clin">Clínicas e suporte</button>
+<!-- ============ ESPECIALIDADES · MAPA DO CORPO ============ -->
+<section class="body-map" id="especialidades">
+  <div class="wrap">
+    <div class="bm__head">
+      <h2 class="h2">Onde você precisa de cuidado?</h2>
+      <p class="muted">Toque em uma região do corpo para ver quais das nossas 13 especialidades cuidam dela.</p>
     </div>
-    <p class="specs__hint">Não sabe por onde começar? <button type="button" class="link js-open-form">Conte para a recepção</button> e indicamos o especialista.</p>
+
+    <div class="bm__grid">
+      <div class="bm__regions" role="tablist" aria-label="Regiões do corpo" id="bmRegions"></div>
+
+      <div class="bm__figure">
+        <div class="bm__halo" aria-hidden="true"></div>
+        <svg class="bm__svg" viewBox="0 0 200 460" role="img" aria-label="Silhueta do corpo humano com pontos clicáveis por região">
+          <defs>
+            <radialGradient id="bmGlow">
+              <stop offset="0" stop-color="#E3B448" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#E3B448" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g class="bm__lines" aria-hidden="true">
+            <path class="bm__body" id="bmBody" d=""/>
+            <ellipse class="bm__body" cx="100" cy="40" rx="21" ry="26"/>
+            <path class="bm__detail" d="M88 63 L89 80 M112 63 L111 80"/>
+            <path class="bm__detail" d="M78 122 Q88 132 98 124 M102 124 Q112 132 122 122"/>
+            <path class="bm__detail" d="M100 140 L100 205"/>
+            <circle class="bm__detail" cx="100" cy="198" r="1.6"/>
+          </g>
+          <circle class="bm__wash" r="46" fill="url(#bmGlow)"/>
+          <g id="bmDots"></g>
+        </svg>
+        <p class="bm__tip" aria-hidden="true">Toque nos pontos</p>
+      </div>
+
+      <div class="bm__detail-panel" id="bmPanel" aria-live="polite"></div>
+    </div>
   </div>
-  <ol class="specs__list" id="specList"></ol>
 </section>
-<div class="cursor-img" aria-hidden="true"><img alt=""></div>
-
-<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
-  <div class="drawer__veil" data-close></div>
-  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-    <button class="drawer__x" type="button" data-close aria-label="Fechar">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg>
-    </button>
-    <div class="drawer__img"><img alt=""></div>
-    <div class="drawer__body">
-      <p class="drawer__group"></p>
-      <h3 id="drawerTitle"></h3>
-      <p class="drawer__desc"></p>
-      <h4>Quando procurar</h4>
-      <ul class="drawer__list"></ul>
-      <button class="btn btn--deep drawer__cta" type="button">Conversar sobre esta especialidade</button>
-      <p class="tiny">A disponibilidade de procedimentos é confirmada pela recepção no momento do agendamento.</p>
-    </div>
-  </div>
-</aside>
-
 <!-- ============ ESTRUTURA (scroll-expand) ============ -->
 <section class="structure" id="estrutura">
   <div class="structure__pin">

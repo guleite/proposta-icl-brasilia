@@ -185,73 +185,88 @@
   addEventListener("resize", onScroll);
   scenes();
 
-  /* ======= ESPECIALIDADES ======= */
-  const list = $("#specList");
-  list.innerHTML = SPECS.map((s, i) => `
-    <li data-g="${s.g}">
-      <button class="spec" type="button" data-i="${i}">
-        <span class="spec__i">${String(i + 1).padStart(2, "0")}</span>
-        <span class="spec__name">${s.n}</span>
-        <span class="spec__grp">${GROUP[s.g]}</span>
-        <span class="spec__plus"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.4"/></svg></span>
-      </button>
-    </li>`).join("");
+  /* ======= ESPECIALIDADES · MAPA DO CORPO ======= */
+  const byName = n => SPECS.find(s => s.n === n);
+  const REGIONS = [
+    { id: "cabeca", t: "Cabeça e face", x: 100, y: 40, s: ["Otorrinolaringologia", "Buco Maxilo Facial"] },
+    { id: "torax", t: "Tórax e mamas", x: 100, y: 120, s: ["Mastologia"] },
+    { id: "abdome", t: "Abdômen", x: 100, y: 168, s: ["Cirurgia Geral", "Cirurgia do Aparelho Digestivo"] },
+    { id: "rins", t: "Rins", x: 122, y: 192, s: ["Nefrologia"] },
+    { id: "pelve", t: "Pelve", x: 100, y: 236, s: ["Ginecologia", "Proctologia"] },
+    { id: "artic", t: "Ossos e articulações", x: 128, y: 338, s: ["Ortopedia"] },
+    { id: "pernas", t: "Pernas e circulação", x: 76, y: 384, s: ["Angiologia e Vascular"] },
+    { id: "corpo", t: "Pele e corpo inteiro", x: 166, y: 258, s: ["Dermatologia", "Cirurgia Plástica", "Anestesiologia"], all: true },
+  ];
 
-  // pré-carrega imagens
-  SPECS.forEach(s => { const im = new Image(); im.src = `assets/img/${s.img}.jpg`; });
-
-  $$(".filters button").forEach(b => b.addEventListener("click", () => {
-    $$(".filters button").forEach(x => x.setAttribute("aria-selected", x === b));
-    const f = b.dataset.filter;
-    $$("li", list).forEach(li => li.classList.toggle("is-out", f !== "all" && li.dataset.g !== f));
-  }));
-
-  // imagem que segue o cursor
-  const ci = $(".cursor-img"), ciImg = $("img", ci);
-  let mx = 0, my = 0, cx = 0, cy = 0, ciOn = false;
-  list.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
-  list.addEventListener("pointerover", e => {
-    const b = e.target.closest(".spec");
-    if (!b || e.pointerType === "touch") return;
-    const s = SPECS[b.dataset.i];
-    if (!ciImg.src.endsWith(`${s.img}.jpg`)) ciImg.src = `assets/img/${s.img}.jpg`;
-    if (!ciOn) { cx = mx = e.clientX; cy = my = e.clientY; }
-    ciOn = true; ci.classList.add("is-on");
-  });
-  list.addEventListener("pointerleave", () => { ciOn = false; ci.classList.remove("is-on"); });
-  (function follow() {
-    cx += (mx - cx) * .14; cy += (my - cy) * .14;
-    const rot = clamp((mx - cx) * .08, -8, 8);
-    ci.style.transform = `translate(${cx + 40}px, ${cy - 150}px) rotate(${rot}deg) scale(${ciOn ? 1 : .6})`;
-    requestAnimationFrame(follow);
-  })();
-
-  // drawer
-  const drawer = $("#drawer");
-  let lastFocus = null, drawerSpec = null;
-  const openDrawer = i => {
-    const s = SPECS[i]; drawerSpec = s.n;
-    $(".drawer__img img", drawer).src = `assets/img/${s.img}.jpg`;
-    $(".drawer__img img", drawer).alt = "";
-    $(".drawer__group", drawer).textContent = `Especialidade ${GROUP[s.g].toLowerCase()}`;
-    $("#drawerTitle").textContent = s.n;
-    $(".drawer__desc", drawer).textContent = s.d;
-    $(".drawer__list", drawer).innerHTML = s.l.map(x => `<li>${x}</li>`).join("");
-    lastFocus = document.activeElement;
-    drawer.classList.add("is-open"); drawer.setAttribute("aria-hidden", "false");
-    ci.classList.remove("is-on");
-    setTimeout(() => $(".drawer__x", drawer).focus(), 50);
+  // silhueta: metade esquerda espelhada, suavizada com Catmull-Rom
+  const LEFT = [[89,80],[74,86],[60,92],[52,104],[48,124],[45,150],[42,176],[38,204],[34,232],[31,250],[30,262],[34,270],[39,266],[41,254],[44,232],[49,206],[54,180],[58,156],[62,134],[66,150],[69,175],[70,196],[66,220],[63,244],[65,280],[69,312],[72,340],[69,368],[73,398],[76,422],[68,438],[72,446],[89,446],[91,432],[88,418],[89,384],[91,346],[94,308],[97,280],[100,264]];
+  const PTS = LEFT.concat(LEFT.slice(0, -1).reverse().map(([x, y]) => [200 - x, y]));
+  const smooth = P => {
+    let d = `M${P[0][0]} ${P[0][1]}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+    }
+    return d;
   };
-  const closeDrawer = () => {
-    drawer.classList.remove("is-open"); drawer.setAttribute("aria-hidden", "true");
-    lastFocus && lastFocus.focus();
-  };
-  list.addEventListener("click", e => { const b = e.target.closest(".spec"); if (b) openDrawer(+b.dataset.i); });
-  $$("[data-close]", drawer).forEach(b => b.addEventListener("click", closeDrawer));
-  $(".drawer__cta").addEventListener("click", e => {
-    closeDrawer();
-    openModal(e, { esp: drawerSpec });
+  const bodyPath = $("#bmBody");
+  bodyPath.setAttribute("d", smooth(PTS));
+  $$(".bm__lines .bm__body").forEach(p => p.style.setProperty("--bl", Math.ceil(p.getTotalLength())));
+  const bmSection = $(".body-map");
+  if (reduce) $$(".bm__lines .bm__body").forEach(p => p.style.setProperty("--bl", 0));
+  new IntersectionObserver(([en], o) => { if (en.isIntersecting) { bmSection.classList.add("is-in"); o.disconnect(); } }, { threshold: .25 }).observe(bmSection);
+
+  const NS = "http://www.w3.org/2000/svg";
+  const dotsG = $("#bmDots"), wash = $(".bm__wash"), svg = $(".bm__svg"), panel = $("#bmPanel"), regs = $("#bmRegions");
+  REGIONS.forEach((r, i) => {
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "bm__dot"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+    g.setAttribute("aria-label", `${r.t}: ${r.s.join(", ")}`); g.dataset.i = i;
+    g.innerHTML = `<circle class="hit" cx="${r.x}" cy="${r.y}" r="13"/><circle class="ring" cx="${r.x}" cy="${r.y}" r="5"/><circle class="core" cx="${r.x}" cy="${r.y}" r="4.5"/>`;
+    dotsG.appendChild(g);
   });
+  regs.innerHTML = REGIONS.map((r, i) => `<button class="bm__reg" role="tab" type="button" data-i="${i}" aria-selected="false" aria-controls="bmPanel"><span>${r.t}</span><em>${r.s.length}</em></button>`).join("");
+
+  let bmCur = -1;
+  const selectRegion = i => {
+    if (i === bmCur) return;
+    bmCur = i;
+    const r = REGIONS[i];
+    $$(".bm__dot", dotsG).forEach(d => d.classList.toggle("is-on", +d.dataset.i === i));
+    $$(".bm__reg", regs).forEach(b => b.setAttribute("aria-selected", +b.dataset.i === i));
+    svg.classList.toggle("is-all", !!r.all);
+    wash.style.transform = r.all ? "translate(100px,230px) scale(5)" : `translate(${r.x}px,${r.y}px) scale(1)`;
+    wash.style.opacity = r.all ? .5 : 1;
+    panel.innerHTML = `
+      <h3 class="bm__pt">${r.t}</h3>
+      <p class="bm__ps">${r.s.length === 1 ? "1 especialidade cuida desta região" : `${r.s.length} especialidades cuidam desta região`}</p>
+      <div class="bm__cards">${r.s.map(n => { const s = byName(n); return `
+        <article class="bm__card">
+          <img src="assets/img/${s.img}.jpg" alt="" loading="lazy">
+          <div>
+            <h3>${s.n}</h3>
+            <p>${s.d}</p>
+            <button type="button" data-esp="${s.n}">Conversar sobre ${s.n}</button>
+          </div>
+        </article>`; }).join("")}
+      </div>`;
+  };
+  dotsG.addEventListener("click", e => { const d = e.target.closest(".bm__dot"); if (d) selectRegion(+d.dataset.i); });
+  dotsG.addEventListener("keydown", e => {
+    const d = e.target.closest(".bm__dot");
+    if (d && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectRegion(+d.dataset.i); }
+  });
+  regs.addEventListener("click", e => { const b = e.target.closest(".bm__reg"); if (b) selectRegion(+b.dataset.i); });
+  regs.addEventListener("keydown", e => {
+    if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    const n = (bmCur + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1) + REGIONS.length) % REGIONS.length;
+    selectRegion(n); $$(".bm__reg", regs)[n].focus();
+  });
+  panel.addEventListener("click", e => { const b = e.target.closest("[data-esp]"); if (b) openModal(e, { esp: b.dataset.esp, el: b }); });
+  selectRegion(2);
 
   /* ======= CHECKLIST ======= */
   const CK = "icl-checklist";
@@ -551,33 +566,38 @@
   $("#redo").addEventListener("click", reset);
 
   function openModal(e, preset) {
-    const t = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null;
-    const br = { w: Math.min(1000, innerWidth), h: Math.min(innerHeight - 48, 680) };
-    if (t) {
-      const left = (innerWidth - br.w) / 2, topY = (innerHeight - br.h) / 2;
-      box.style.setProperty("--ox", `${t.left + t.width / 2 - left}px`);
-      box.style.setProperty("--oy", `${t.top + t.height / 2 - topY}px`);
-    }
+    // a abertura nasce do botão clicado (limitada à caixa) e o raio cobre a caixa inteira
+    const src = (preset && preset.el) || (e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget : null);
+    const b = box.getBoundingClientRect();
+    const t = src ? src.getBoundingClientRect() : { left: b.right - 40, top: b.bottom - 40, width: 0, height: 0 };
+    const ox = clamp(t.left + t.width / 2 - b.left, 0, b.width), oy = clamp(t.top + t.height / 2 - b.top, 0, b.height);
+    const rad = Math.hypot(Math.max(ox, b.width - ox), Math.max(oy, b.height - oy)) + 40;
+    box.style.setProperty("--ox", `${ox}px`);
+    box.style.setProperty("--oy", `${oy}px`);
+    box.style.setProperty("--cr", `${rad}px`);
     if (modal.classList.contains("is-done") || !Object.keys(data).length) reset();
     if (preset && preset.esp) {
       data.esp = preset.esp; fichaSet("esp", data.esp); syncSel();
       if (cur === 2 || cur === 1) show(data.quem ? 3 : 1);
     }
     modalFocus = document.activeElement;
+    modal.classList.remove("is-settled");
     modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
+    clearTimeout(openModal.t);
+    openModal.t = setTimeout(() => modal.classList.add("is-settled"), reduce ? 0 : 850);
     document.body.style.overflow = "hidden";
     $(".fab").classList.add("is-hidden");
     setTimeout(() => show(cur), 120);
   }
   function closeModal() {
-    modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
+    clearTimeout(openModal.t);
+    modal.classList.remove("is-open", "is-settled"); modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     $(".fab").classList.remove("is-hidden");
     modalFocus && modalFocus.focus && modalFocus.focus();
   }
   $$(".js-open-form").forEach(b => b.addEventListener("click", e => openModal(e)));
   $$("[data-mclose]").forEach(b => b.addEventListener("click", closeModal));
-  addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("is-open")) closeDrawer(); });
 
   reset();
 })();
